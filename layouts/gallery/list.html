@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Title }} | 纪境 · 董视界</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #F4EEE4;
+      color: #39352F;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    .gallery-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 50px 38px 110px;
+    }
+
+    .gallery-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #D8CBB8;
+      color: #8c8172;
+      font-family: Georgia, serif;
+      font-size: 10px;
+      letter-spacing: .2em;
+    }
+
+    .gallery-heading {
+      padding: 90px 0 65px;
+      text-align: center;
+    }
+
+    .gallery-eyebrow {
+      color: #B76E45;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      letter-spacing: .28em;
+    }
+
+    .gallery-heading h1 {
+      margin: 22px 0;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: clamp(52px, 9vw, 92px);
+      font-weight: 400;
+      letter-spacing: .08em;
+    }
+
+    .gallery-description {
+      color: #777064;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .gallery-count {
+      display: block;
+      margin-top: 30px;
+      color: #9b8c78;
+      font-family: Georgia, serif;
+      font-size: 10px;
+      letter-spacing: .2em;
+    }
+
+    .gallery-divider {
+      width: 42px;
+      height: 1px;
+      margin: 0 auto;
+      background: #B76E45;
+    }
+
+    .gallery-collection-list {
+      display: flex;
+      flex-direction: column;
+      gap: 90px;
+      margin-top: 65px;
+    }
+
+    .gallery-card {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      align-items: center;
+      gap: 55px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .gallery-card:nth-child(even) {
+      grid-template-columns: 0.8fr 1.5fr;
+    }
+
+    .gallery-card:nth-child(even) .gallery-card-image {
+      order: 2;
+    }
+
+    .gallery-card-image {
+      overflow: hidden;
+      background: #E8DDC9;
+    }
+
+    .gallery-card-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 680px;
+      object-fit: contain;
+      transition: transform .7s ease;
+    }
+
+    .gallery-card:hover .gallery-card-image img {
+      transform: scale(1.025);
+    }
+
+    .gallery-card-info {
+      padding: 25px 0;
+    }
+
+    .gallery-card-volume {
+      display: inline-block;
+      margin-bottom: 30px;
+      padding: 8px 13px;
+      border-top: 1px solid #B76E45;
+      border-bottom: 1px solid #B76E45;
+      color: #B76E45;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      letter-spacing: .18em;
+    }
+
+    .gallery-card-date {
+      color: #9b8c78;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+
+    .gallery-card-info h2 {
+      margin: 15px 0 20px;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 400;
+      letter-spacing: .08em;
+    }
+
+    .gallery-card-description {
+      color: #777064;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: 14px;
+      line-height: 2.1;
+    }
+
+    .gallery-location {
+      margin-top: 24px;
+      color: #9b8c78;
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+
+    .gallery-card-link {
+      display: inline-block;
+      margin-top: 30px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #B76E45;
+      color: #B76E45;
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    .gallery-empty {
+      padding: 60px 0;
+      color: #8c8172;
+      text-align: center;
+    }
+
+    .gallery-footer {
+      margin-top: 110px;
+      padding-top: 30px;
+      border-top: 1px solid #D8CBB8;
+      color: #9b8c78;
+      font-family: Georgia, serif;
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .gallery-page {
+        padding: 35px 20px 70px;
+      }
+
+      .gallery-heading {
+        padding: 65px 0 50px;
+      }
+
+      .gallery-collection-list {
+        gap: 60px;
+        margin-top: 45px;
+      }
+
+      .gallery-card,
+      .gallery-card:nth-child(even) {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+      }
+
+      .gallery-card:nth-child(even) .gallery-card-image {
+        order: 0;
+      }
+
+      .gallery-card-image img {
+        max-height: none;
+      }
+
+      .gallery-card-info {
+        padding: 0;
+      }
+
+      .gallery-card-volume {
+        margin-bottom: 18px;
+      }
+
+      .gallery-card-info h2 {
+        font-size: 42px;
+      }
+
+      .gallery-footer {
+        margin-top: 75px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+{{ partial "header.html" . }}
+
+<main class="gallery-page">
+
+  <div class="gallery-topline">
+    <span>JIJING / VISUAL ARCHIVE</span>
+    <span>PHOTOGRAPHY COLLECTION</span>
+  </div>
+
+  <header class="gallery-heading">
+
+    <p class="gallery-eyebrow">A PERSONAL PHOTOGRAPHY JOURNAL</p>
+
+    <h1>{{ .Title }}</h1>
+
+    <p class="gallery-description">
+      {{ .Description | default "用镜头记录世界，也记录经过世界的自己。" }}
+    </p>
+
+    <span class="gallery-count">
+      {{ printf "%02d" (len .Pages) }} COLLECTIONS · EST. 2026
+    </span>
+
+    <div class="gallery-divider"></div>
+
+  </header>
+
+  <section class="gallery-collection-list">
+
+    {{ range .Pages.ByDate.Reverse }}
+      {{ $page := . }}
+      {{ $cover := .Resources.GetMatch .Params.cover }}
+
+      <a class="gallery-card" href="{{ .RelPermalink }}">
+
+        {{ with $cover }}
+          <div class="gallery-card-image">
+            <img
+              src="{{ .RelPermalink }}"
+              alt="{{ $page.Title }}"
+              loading="lazy"
+            >
+          </div>
+        {{ end }}
+
+        <div class="gallery-card-info">
+
+          {{ with .Params.volume }}
+            <span class="gallery-card-volume">{{ . }}</span>
+          {{ end }}
+
+          <p class="gallery-card-date">
+            {{ .Date.Format "2006 · 01 · 02" }}
+          </p>
+
+          <h2>{{ .Title }}</h2>
+
+          <p class="gallery-card-description">
+            {{ .Description }}
+          </p>
+
+          {{ with .Params.location }}
+            <p class="gallery-location">{{ . }}</p>
+          {{ end }}
+
+          <span class="gallery-card-link">
+            阅读这组影像 →
+          </span>
+
+        </div>
+
+      </a>
+
+    {{ else }}
+      <p class="gallery-empty">
+        第一组影像正在准备中，敬请期待。
+      </p>
+    {{ end }}
+
+  </section>
+
+  <footer class="gallery-footer">
+    JIJING · RECORD WHAT YOU SEE
+  </footer>
+
+</main>
+
+</body>
+</html>

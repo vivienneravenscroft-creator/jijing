@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ .Title }} | 纪境 JIJING</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 24px;
+            background: #F4EEE4;
+            color: #39352F;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .journal-page {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* 栏目顶部介绍 */
+        .journal-intro {
+            padding: 55px 0 45px;
+            border-bottom: 1px solid #D8CEBE;
+        }
+
+        .journal-eyebrow {
+            color: #B76E45;
+            font-family: Georgia, serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        .journal-title {
+            margin: 18px 0;
+            font-family: Georgia, "Microsoft YaHei", serif;
+            font-size: clamp(42px, 7vw, 68px);
+            font-weight: normal;
+        }
+
+        .journal-subtitle {
+            max-width: 560px;
+            color: #777064;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        /* 纪事：全幅摄影封面 */
+        .journal-cover {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 420px;
+            margin: 35px 0 0;
+            padding: 34px 42px;
+            overflow: hidden;
+            color: #FFF8EC;
+            background-color: #786C55;
+            background-image:
+                linear-gradient(
+                    90deg,
+                    rgba(35, 34, 27, 0.62) 0%,
+                    rgba(35, 34, 27, 0.28) 65%,
+                    rgba(35, 34, 27, 0.08) 100%
+                ),
+                url("/images/jijing-hero.png");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 胶片颗粒质感 */
+        .journal-cover::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.18;
+            background-image:
+                repeating-radial-gradient(
+                    circle,
+                    rgba(255,255,255,0.35) 0,
+                    rgba(255,255,255,0.35) 0.6px,
+                    transparent 1px,
+                    transparent 3px
+                );
+        }
+
+        /* 封面文字 */
+        .cover-topline,
+        .cover-copy,
+        .cover-bottom {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-topline {
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        .cover-copy {
+            max-width: 650px;
+            margin: auto 0;
+            padding: 45px 0;
+        }
+
+        .cover-kicker {
+            margin-bottom: 20px;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .cover-heading {
+            margin: 0 0 18px;
+            font-family: Georgia, "Microsoft YaHei", serif;
+            font-size: clamp(32px, 5vw, 54px);
+            font-weight: normal;
+            line-height: 1.5;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.2);
+        }
+
+        .cover-caption {
+            font-size: 14px;
+            letter-spacing: 2px;
+            line-height: 2;
+        }
+
+        .cover-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+        }
+
+        .cover-date {
+            font-family: "Segoe Script", "Bradley Hand", cursive;
+            font-size: 19px;
+            font-style: italic;
+            transform: rotate(-4deg);
+        }
+
+        .cover-footer {
+            font-family: Georgia, serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-align: right;
+        }
+
+        /* 时间档案 */
+        .journal-archive {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 30px 0;
+            border-bottom: 1px solid #D8CEBE;
+        }
+
+        .archive-label {
+            color: #777064;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .archive-number {
+            color: #B76E45;
+            font-family: Georgia, serif;
+            font-size: 36px;
+        }
+
+        /* 日记列表 */
+        .journal-entries {
+            padding: 45px 0 70px;
+        }
+
+        .section-heading {
+            margin-bottom: 28px;
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        .entry-card {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 30px;
+            padding: 25px 0;
+            border-top: 1px solid #D8CEBE;
+        }
+
+        .entry-date {
+            color: #B76E45;
+            font-family: Georgia, serif;
+            font-size: 14px;
+        }
+
+        .entry-content h3 {
+            margin: 0 0 12px;
+            font-size: 20px;
+            font-weight: normal;
+        }
+
+        .entry-content h3 a {
+            color: #39352F;
+            text-decoration: none;
+        }
+
+        .entry-content h3 a:hover {
+            color: #B76E45;
+        }
+
+        .entry-category {
+            margin-bottom: 12px;
+            color: #B76E45;
+            font-family: Georgia, serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .entry-readmore {
+            display: inline-block;
+            margin-top: 12px;
+            color: #555D49;
+            font-size: 12px;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .entry-readmore:hover {
+            color: #B76E45;
+        }
+
+        .entry-summary {
+            color: #777064;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* 暂无文章时 */
+        .journal-empty {
+            padding: 65px 20px;
+            border-top: 1px solid #D8CEBE;
+            text-align: center;
+        }
+
+        .empty-symbol {
+            color: #B76E45;
+            font-family: Georgia, serif;
+            font-size: 42px;
+        }
+
+        .journal-empty p {
+            color: #777064;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* 页面落款 */
+        .journal-footer {
+            padding: 25px 0;
+            border-top: 1px solid #D8CEBE;
+            color: #938A7C;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        /* 手机端适配 */
+        @media (max-width: 600px) {
+            body {
+                padding: 0 18px;
+            }
+
+            .journal-intro {
+                padding: 40px 0 35px;
+            }
+
+            .journal-cover {
+                min-height: 370px;
+                padding: 25px 23px;
+            }
+
+            .cover-copy {
+                padding: 35px 0;
+            }
+
+            .cover-heading {
+                font-size: 34px;
+            }
+
+            .cover-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .cover-footer {
+                text-align: left;
+            }
+
+            .journal-archive {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .entry-card {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="journal-page">
+
+    {{ partial "header.html" . }}
+
+    <!-- 栏目介绍 -->
+    <section class="journal-intro">
+
+        <div class="journal-eyebrow">
+            JOURNAL · MOMENTS OF LIFE
+        </div>
+
+        <h1 class="journal-title">
+            {{ .Title }}
+        </h1>
+
+        <p class="journal-subtitle">
+            日常是时间写下的诗。
+            在这里记录生活的片段、心情的变化，
+            以及那些值得被记住的平凡瞬间。
+        </p>
+
+    </section>
+
+    <!-- 全幅摄影封面 -->
+    <section class="journal-cover">
+
+        <div class="cover-topline">
+            JIJING · JOURNAL
+        </div>
+
+        <div class="cover-copy">
+
+            <div class="cover-kicker">
+                JOURNAL · MOMENTS OF LIFE
+            </div>
+
+            <h2 class="cover-heading">
+                日子有迹，<br>
+                岁月有声。
+            </h2>
+
+            <div class="cover-caption">
+                把平凡的日子，写成值得珍藏的故事。
+            </div>
+
+        </div>
+
+        <div class="cover-bottom">
+
+            <div class="cover-date">
+                {{ now.Format "January 02, 2006" }}
+            </div>
+
+            <div class="cover-footer">
+                MOMENTS · MEMORIES · MEANING
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 时间档案 -->
+    <section class="journal-archive">
+
+        <div>
+            <div class="archive-label">LIFE NOTES · 时间档案</div>
+            <div>把走过的日子，慢慢收藏起来。</div>
+        </div>
+
+        <div class="archive-number">
+            {{ len .Pages }}
+            <span style="font-size: 13px;">ENTRIES</span>
+        </div>
+
+    </section>
+
+    <!-- 日记列表 -->
+    <section class="journal-entries">
+
+        <h2 class="section-heading">最近的记录</h2>
+
+        {{ range .Pages.ByDate.Reverse }}
+
+            <article class="entry-card">
+
+                <div class="entry-date">
+                    {{ .Date.Format "2006.01.02" }}
+                </div>
+
+                <div class="entry-content">
+
+                    <div class="entry-category">
+                        PERSONAL JOURNAL · 个人记录
+                    </div>
+
+                    <h3>
+                        <a href="{{ .RelPermalink }}">
+                            {{ .Title }}
+                        </a>
+                    </h3>
+
+                    <div class="entry-summary">
+                        {{ .Summary }}
+                    </div>
+
+                    <a class="entry-readmore" href="{{ .RelPermalink }}">
+                        阅读完整记录 →
+                    </a>
+
+                </div>
+
+            </article>
+
+        {{ else }}
+
+            <div class="journal-empty">
+                <div class="empty-symbol">✳</div>
+                <p>
+                    每一段生活，都值得被认真记录。<br>
+                    这里暂时还没有故事，第一篇记录即将到来。
+                </p>
+            </div>
+
+        {{ end }}
+
+    </section>
+
+    <!-- 页面落款 -->
+    <footer class="journal-footer">
+        JIJING · RECORD THE MOMENTS
+    </footer>
+
+</div>
+
+</body>
+</html>

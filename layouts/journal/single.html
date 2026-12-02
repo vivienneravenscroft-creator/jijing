@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }} | 纪境</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #F4EEE4;
+            color: #39352F;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .reading-page {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 28px 70px;
+        }
+
+        .article-heading {
+            max-width: 820px;
+            margin: 65px auto 35px;
+            text-align: center;
+        }
+
+        .article-kicker {
+            color: #B76E45;
+            font-family: Georgia, serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 24px;
+        }
+
+        .article-heading h1 {
+            font-family: Georgia, "Microsoft YaHei", serif;
+            font-size: clamp(30px, 5vw, 48px);
+            font-weight: 400;
+            line-height: 1.5;
+            margin: 0 0 20px;
+        }
+
+        .article-date {
+            color: #938A7C;
+            font-family: Georgia, serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .article-date::before,
+        .article-date::after {
+            content: "✦";
+            color: #C69B55;
+            margin: 0 14px;
+            font-size: 10px;
+        }
+
+        .article-description {
+            max-width: 650px;
+            margin: 22px auto 0;
+            color: #77705F;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .article-cover {
+            max-width: 900px;
+            margin: 0 auto 55px;
+        }
+
+        .article-cover img {
+            display: block;
+            width: 100%;
+            max-height: 560px;
+            object-fit: contain;
+            background: #E8DDC9;
+        }
+
+        .article-cover figcaption,
+        .article-ending-image figcaption {
+            margin-top: 14px;
+            text-align: center;
+            color: #938A7C;
+            font-family: Georgia, serif;
+            font-size: 12px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 16px;
+            line-height: 2.35;
+            color: #514B42;
+        }
+
+        .article-content h2 {
+            color: #39352F;
+            font-size: 25px;
+            font-weight: 400;
+            line-height: 1.6;
+            margin: 48px 0 22px;
+        }
+
+        .article-content h3 {
+            color: #555D49;
+            font-size: 20px;
+            font-weight: 400;
+            margin: 35px 0 15px;
+        }
+
+        .article-content p {
+            margin: 0 0 22px;
+        }
+
+        .article-content blockquote {
+            margin: 35px 0;
+            padding: 8px 25px;
+            border-left: 2px solid #C69B55;
+            color: #77705F;
+            font-style: italic;
+        }
+
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .botanical-divider {
+            max-width: 700px;
+            margin: 55px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            color: #B76E45;
+            font-family: Georgia, serif;
+            font-size: 21px;
+        }
+
+        .botanical-divider::before,
+        .botanical-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #D8CEBE;
+        }
+
+        .article-ending-image {
+            max-width: 760px;
+            margin: 60px auto;
+        }
+
+        .article-ending-image img {
+            display: block;
+            width: 100%;
+            max-height: 480px;
+            object-fit: cover;
+        }
+
+        .article-end {
+            text-align: center;
+            margin: 65px auto 50px;
+            color: #938A7C;
+        }
+
+        .article-end .ornament {
+            color: #B76E45;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .article-end p {
+            font-family: Georgia, serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .back-to-journal {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 11px 24px;
+            border: 1px solid #C9BCA9;
+            color: #555D49;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-journal:hover {
+            background: #555D49;
+            color: #F4EEE4;
+            border-color: #555D49;
+        }
+
+        .article-footer {
+            padding-top: 25px;
+            border-top: 1px solid #D8CEBE;
+            text-align: center;
+            color: #938A7C;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        @media (max-width: 600px) {
+            .reading-page {
+                padding: 0 18px 45px;
+            }
+
+            .article-heading {
+                margin: 45px auto 28px;
+            }
+
+            .article-content {
+                font-size: 15px;
+                line-height: 2.2;
+            }
+
+            .article-content h2 {
+                font-size: 22px;
+            }
+
+            .article-cover {
+                margin-bottom: 38px;
+            }
+
+            .botanical-divider {
+                margin: 40px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reading-page">
+
+        {{ partial "header.html" . }}
+
+        <main>
+
+            <header class="article-heading">
+                <div class="article-kicker">
+                    JIJING · JOURNAL
+                </div>
+
+                <h1>{{ .Title }}</h1>
+
+                <div class="article-date">
+                    {{ .Date.Format "2006.01.02" }}
+                </div>
+
+                {{ with .Params.description }}
+                    <p class="article-description">{{ . }}</p>
+                {{ end }}
+            </header>
+
+            {{ with .Params.cover }}
+                <figure class="article-cover">
+                    <img src="{{ . | safeURL }}" alt="{{ $.Title }}">
+                    <figcaption>
+                        A little beginning, a garden of memories.
+                    </figcaption>
+                </figure>
+            {{ end }}
+
+            <article class="article-content">
+                {{ .Content }}
+            </article>
+
+            {{ if .Params.endingImage }}
+                <div class="botanical-divider">
+                    ❧
+                </div>
+
+                <figure class="article-ending-image">
+                    <img
+                        src="{{ .Params.endingImage | safeURL }}"
+                        alt="{{ $.Title }} · 文章配图"
+                    >
+                    <figcaption>
+                        在平凡的日子里，发现值得珍藏的瞬间。
+                    </figcaption>
+                </figure>
+            {{ end }}
+
+            <section class="article-end">
+                <div class="ornament">✳</div>
+                <p>THE END OF THIS MOMENT</p>
+                <p>Every little moment matters.</p>
+
+                <a class="back-to-journal" href="/journal/">
+                    ← 返回纪事
+                </a>
+            </section>
+
+        </main>
+
+        <footer class="article-footer">
+            JIJING · RECORD THE MOMENTS
+        </footer>
+
+    </div>
+</body>
+</html>

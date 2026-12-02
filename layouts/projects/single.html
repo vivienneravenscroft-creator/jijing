@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }} | 纪境</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 24px;
+            background: #F4EEE4;
+            color: #39352F;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .project-hero {
+            margin: 85px 0 55px;
+            padding-bottom: 45px;
+            border-bottom: 1px solid #D8CDBD;
+        }
+
+        .eyebrow {
+            color: #B76E45;
+            font: 12px Georgia, serif;
+            letter-spacing: .2em;
+        }
+
+        h1 {
+            margin: 25px 0 15px;
+            font: 48px Georgia, "Microsoft YaHei", serif;
+        }
+
+        .description {
+            max-width: 650px;
+            color: #777064;
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 7px 13px;
+            border: 1px solid #C69B55;
+            color: #8B6739;
+            font-size: 12px;
+        }
+
+        .project-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            padding: 25px 0;
+            border-bottom: 1px solid #D8CDBD;
+        }
+
+        .info-label {
+            color: #A39887;
+            font: 11px Georgia, serif;
+            letter-spacing: .15em;
+        }
+
+        .info-value {
+            margin-top: 10px;
+            line-height: 1.8;
+        }
+
+        .content {
+            max-width: 720px;
+            margin: 65px auto;
+            line-height: 2;
+        }
+
+        .content h2 {
+            margin-top: 45px;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .content p, .content li {
+            color: #625D54;
+        }
+
+        .content li {
+            margin: 8px 0;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            background: #E8DDC9;
+            color: #665D4E;
+            font-size: 12px;
+        }
+
+        footer {
+            margin-top: 85px;
+            padding: 25px 0;
+            border-top: 1px solid #D8CDBD;
+            color: #9A9082;
+            font: 11px Georgia, serif;
+            letter-spacing: .15em;
+        }
+
+        @media (max-width: 600px) {
+            body { margin-top: 20px; }
+            .project-hero { margin-top: 50px; }
+            h1 { font-size: 36px; }
+            .project-info { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    {{ partial "header.html" . }}
+
+    <main>
+        <section class="project-hero">
+            <p class="eyebrow">PROJECT 001 · {{ .Params.category }}</p>
+            <h1>{{ .Title }}</h1>
+            <p class="description">{{ .Description }}</p>
+            {{ with .Params.status }}
+                <span class="status">{{ . }}</span>
+            {{ end }}
+        </section>
+
+        <section class="project-info">
+            <div>
+                <div class="info-label">PROJECT TYPE</div>
+                <div class="info-value">{{ .Params.category }}</div>
+            </div>
+            <div>
+                <div class="info-label">STARTED</div>
+                <div class="info-value">{{ .Date.Format "January 02, 2006" }}</div>
+            </div>
+            <div>
+                <div class="info-label">TECHNOLOGY</div>
+                <div class="info-value">
+                    {{ delimit .Params.stack " · " }}
+                </div>
+            </div>
+            <div>
+                <div class="info-label">STATUS</div>
+                <div class="info-value">{{ .Params.status }}</div>
+            </div>
+        </section>
+
+        <article class="content">
+            {{ .Content }}
+
+            <div class="info-label">PROJECT TAGS</div>
+            <div class="tags">
+                {{ range .Params.tags }}
+                    <span class="tag">{{ . }}</span>
+                {{ end }}
+            </div>
+        </article>
+    </main>
+
+    <footer>JIJING · IDEAS INTO REALITY</footer>
+
+</body>
+</html>

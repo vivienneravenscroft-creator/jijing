@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Title }} | 纪境 · 董视界</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #F4EEE4;
+      color: #39352F;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    .gallery-detail {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 45px 38px 90px;
+    }
+
+    .back-link {
+      color: #8c8172;
+      font-size: 12px;
+      text-decoration: none;
+      letter-spacing: .08em;
+    }
+
+    .back-link:hover {
+      color: #B76E45;
+    }
+
+    .detail-heading {
+      position: relative;
+      padding: 85px 0 65px;
+      text-align: center;
+    }
+
+    .archive-label {
+      color: #8c8172;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      letter-spacing: .28em;
+    }
+
+    .volume-number {
+      display: inline-block;
+      margin-top: 38px;
+      padding: 8px 18px;
+      border-top: 1px solid #B76E45;
+      border-bottom: 1px solid #B76E45;
+      color: #B76E45;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      letter-spacing: .18em;
+    }
+
+    .detail-eyebrow {
+      margin: 28px 0 0;
+      color: #9b8c78;
+      font-size: 10px;
+      letter-spacing: .25em;
+    }
+
+    .detail-heading h1 {
+      margin: 18px 0 22px;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: clamp(52px, 9vw, 92px);
+      font-weight: 400;
+      letter-spacing: .08em;
+    }
+
+    .detail-description {
+      max-width: 500px;
+      margin: 0 auto;
+      color: #777064;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .detail-meta {
+      margin-top: 30px;
+      color: #9b8c78;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+
+    .heading-divider {
+      width: 42px;
+      height: 1px;
+      margin: 42px auto 0;
+      background: #B76E45;
+    }
+
+    .photo-story {
+  display: flex;
+  flex-direction: column;
+  gap: 76px;
+}
+
+.photo-item {
+  width: 88%;
+  margin: 0;
+}
+ 
+.photo-number {
+  margin-bottom: 12px;
+  color: #B76E45;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+.photo-item:nth-of-type(even) {
+  align-self: flex-end;
+  width: 76%;
+}
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  max-height: 820px;
+  object-fit: contain;
+  background: #E8DDC9;
+}
+
+.photo-item figcaption {
+  margin-top: 15px;
+  color: #8c8172;
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-align: left;
+}
+
+    .photo-item img {
+      display: block;
+      width: 100%;
+      max-height: 820px;
+      object-fit: contain;
+      background: #E8DDC9;
+    }
+
+    .photo-item figcaption {
+      margin-top: 16px;
+      color: #8c8172;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .photo-missing {
+      color: #B76E45;
+      padding: 15px;
+    }
+
+    .story-index {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 16px;
+      color: #B76E45;
+      font-family: Georgia, serif;
+      font-size: 10px;
+      letter-spacing: .2em;
+    }
+
+    .story-index::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #D8CBB8;
+    }
+
+    .detail-content {
+      max-width: 650px;
+      margin: 100px auto 110px;
+      padding: 42px 0;
+      border-top: 1px solid #D8CBB8;
+      border-bottom: 1px solid #D8CBB8;
+      color: #554F46;
+      font-family: Georgia, "Songti SC", serif;
+      font-size: 15px;
+      line-height: 2.3;
+    }
+
+    .detail-content h2 {
+      margin-bottom: 28px;
+      color: #39352F;
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: .08em;
+    }
+
+    .detail-content p {
+      margin: 0 0 18px;
+    }
+
+    .detail-footer {
+      text-align: center;
+      color: #8c8172;
+      font-size: 12px;
+      line-height: 2.2;
+    }
+
+    .footer-symbol {
+      color: #B76E45;
+      font-family: Georgia, serif;
+      font-size: 30px;
+    }
+
+    .footer-archive {
+      margin: 20px 0;
+      color: #9b8c78;
+      font-family: Georgia, serif;
+      font-size: 10px;
+      letter-spacing: .25em;
+    }
+
+    .detail-footer a {
+      color: #B76E45;
+      text-decoration: none;
+    }
+
+    @media (max-width: 650px) {
+      .gallery-detail {
+        padding: 32px 20px 65px;
+      }
+
+      .detail-heading {
+        padding: 65px 0 48px;
+      }
+
+      .detail-heading h1 {
+        font-size: 54px;
+      }
+
+      .photo-story {
+        gap: 42px;
+      }
+
+      .detail-content {
+        margin: 70px auto;
+        padding: 30px 0;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+{{ partial "header.html" . }}
+
+<main class="gallery-detail">
+
+  <a class="back-link" href="/gallery/">← 返回董视界</a>
+
+  <header class="detail-heading">
+
+    <div class="archive-label">
+      JIJING / VISUAL ARCHIVE
+    </div>
+
+    {{ with .Params.volume }}
+      <div class="volume-number">{{ . }}</div>
+    {{ end }}
+
+    <p class="detail-eyebrow">
+      PHOTOGRAPHY · PERSONAL COLLECTION
+    </p>
+
+    <h1>{{ .Title }}</h1>
+
+    {{ with .Params.description }}
+      <p class="detail-description">{{ . }}</p>
+    {{ end }}
+
+    <div class="detail-meta">
+      {{ .Date.Format "2006 · 01 · 02" }}
+      {{ with .Params.location }}
+        &nbsp; / &nbsp; {{ . }}
+      {{ end }}
+    </div>
+
+    <div class="heading-divider"></div>
+
+  </header>
+
+  <section class="photo-story">
+
+    <div class="story-index">
+      IMAGE COLLECTION
+    </div>
+
+    {{ range $index, $photo := .Params.images }}
+      {{ $image := $.Resources.GetMatch $photo.file }}
+
+      {{ with $image }}
+        <figure class="photo-item">
+
+  <div class="photo-number">
+    FRAME {{ printf "%02d" (add $index 1) }} / {{ printf "%02d" (len $.Params.images) }}
+  </div>
+
+  <img
+    src="{{ .RelPermalink }}"
+    alt="{{ $photo.alt | default $photo.file }}"
+    loading="lazy"
+  >
+          {{ with $photo.caption }}
+            <figcaption>{{ . }}</figcaption>
+          {{ end }}
+        </figure>
+      {{ else }}
+        <p class="photo-missing">
+          照片暂时无法读取：{{ $photo.file }}
+        </p>
+      {{ end }}
+    {{ end }}
+
+  </section>
+
+  <article class="detail-content">
+    {{ .Content }}
+  </article>
+
+  <footer class="detail-footer">
+    <div class="footer-symbol">❧</div>
+
+    <p>每一张照片，都是时间留下的一枚书签。</p>
+
+    <div class="footer-archive">
+      JIJING · VISUAL ARCHIVE
+    </div>
+
+    <a href="/gallery/">继续浏览其他影像 →</a>
+  </footer>
+
+</main>
+
+</body>
+</html>
