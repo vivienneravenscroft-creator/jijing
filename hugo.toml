@@ -1,3 +1,4 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+
+baseURL = 'https://vivienneravenscroft-creator.github.io/jijing/'
+locale = 'zh-Hans-CN'
+title = '纪境 · JIJING'
