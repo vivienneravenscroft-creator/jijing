@@ -128,7 +128,7 @@
         {{ range $index, $project := .Pages }}
             <article class="project">
                 <div class="number">
-                    {{ printf "%02d" (add $index 1) }}
+                    {{ $project.Params.project_number | default (printf "%02d" (add $index 1)) }}
                 </div>
                 <div>
                     <h2>
@@ -144,7 +144,7 @@
                         {{ end }}
                     </p>
                     <p class="date">
-                        {{ upper ($project.Date.Format "January 02, 2006") }} }}
+                        {{ upper ($project.Date.Format "January 02, 2006") }}
                     </p>
                 </div>
             </article>

@@ -34,6 +34,17 @@
             font: 48px Georgia, "Microsoft YaHei", serif;
         }
 
+        .project-cover {
+            display: block;
+            width: 100%;
+            max-width: 680px;
+            max-height: 560px;
+            object-fit: cover;
+            object-position: center 45%;
+            margin: 0 0 35px;
+            border: 1px solid #D8CDBD;
+        }
+
         .description {
             max-width: 650px;
             color: #777064;
@@ -126,7 +137,8 @@
 
     <main>
         <section class="project-hero">
-            <p class="eyebrow">PROJECT 001 · {{ .Params.category }}</p>
+            {{ with .Params.cover }}<img class="project-cover" src="{{ . | relURL }}" alt="{{ $.Title }} 实物照片">{{ end }}
+            <p class="eyebrow">PROJECT {{ .Params.project_number | default "001" }} · {{ .Params.category }}</p>
             <h1>{{ .Title }}</h1>
             <p class="description">{{ .Description }}</p>
             {{ with .Params.status }}

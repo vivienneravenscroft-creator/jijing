@@ -4,6 +4,7 @@ title: "纪境 · JIJING"
 date: 2026-11-30T12:00:00+08:00
 draft: false
 description: "一个持续生长的个人数字空间，记录生活、创意、知识与探索。"
+project_number: "001"
 status: "持续建设中"
 category: "PERSONAL DIGITAL GARDEN"
 stack:
